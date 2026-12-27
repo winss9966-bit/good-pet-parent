@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>好好飼主學院｜認養準備評估</title>
+<style>
+:root{--g:#557b68;--p:#e8f0e9;--bg:#fbf8f1;--ink:#34443d;--muted:#718078;--line:#e6e8df}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 system-ui,-apple-system,"Noto Sans TC",sans-serif}
+.wrap{max-width:850px;margin:auto;padding:20px 15px 55px}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;font-weight:800}
+.pill{background:var(--p);color:var(--g);border-radius:30px;padding:6px 12px;font-size:12px}
+.hero,.panel{background:white;border:1px solid var(--line);border-radius:23px;padding:24px;margin-bottom:15px}
+.hero{background:linear-gradient(130deg,#edf3e9,#f8eee4);display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px}
+.hero h1{font-size:clamp(30px,6vw,44px);line-height:1.25;margin:8px 0}
+.art{font-size:75px}
+.eyebrow{color:var(--g);font-size:12px;font-weight:800;letter-spacing:2px}
+.muted,.note{color:var(--muted)}
+.note{font-size:12px}
+.btn{border:0;border-radius:12px;padding:12px 18px;font:inherit;font-weight:700;cursor:pointer}
+.primary{background:var(--g);color:white}
+.soft{background:var(--p);color:var(--g)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:15px 0}
+.mini{background:white;border:1px solid var(--line);border-radius:15px;padding:14px}
+.mini b{display:block}
+.fieldgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.field{display:grid;gap:5px;margin-bottom:10px}
+.field label{font-weight:700;font-size:14px}
+select,textarea{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;background:white;color:var(--ink);font:inherit}
+.q{padding:17px 0;border-top:1px solid var(--line)}
+.q h3{font-size:16px}
+.choices{display:grid;gap:8px}
+.choice{display:flex;gap:9px;padding:11px;border:1px solid var(--line);border-radius:11px}
+.choice:has(input:checked){background:var(--p);border-color:var(--g)}
+input{accent-color:var(--g)}
+.actions{display:flex;justify-content:space-between;gap:10px;margin-top:20px}
+.progress{height:7px;background:#eee;border-radius:9px;margin:12px 0 20px}
+.progress span{display:block;height:100%;background:var(--g);width:0;border-radius:9px}
+.hidden{display:none!important}
+.resultscore{font-size:42px;color:var(--g);font-weight:850}
+.feedback{border-top:1px solid var(--line);padding:12px 0}
+.footer{text-align:center;color:var(--muted);font-size:12px;margin-top:25px}
+@media(max-width:600px){.hero{grid-template-columns:1fr}.art{text-align:center;order:-1}.cards,.fieldgrid{grid-template-columns:1fr}.hero,.panel{padding:19px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header><span>🐾 好好飼主學院</span><span class="pill">認養準備評估</span></header>
+
+<section id="home">
+<div class="hero">
+<div>
+<div class="eyebrow">GOOD PET PARENT ACADEMY</div>
+<h1>成為毛孩值得信賴的家人。</h1>
+<p>認養不只是一個決定，更是一段長期陪伴。一起檢視生活安排、照顧知識與突發狀況，讓自己和毛孩都做好準備。</p>
+<button class="btn primary" onclick="start()">開始評估 →</button>
+<p class="note">約 5–8 分鐘｜請依真實情況作答</p>
+</div>
+<div class="art">🐕🧡</div>
+</div>
+<div class="cards">
+<div class="mini">🏡<b>生活是否適合</b><span class="note">空間、家人與時間</span></div>
+<div class="mini">🥣<b>照顧知識</b><span class="note">餵食、散步與健康</span></div>
+<div class="mini">🧡<b>長期責任</b><span class="note">生病、出遊與陪伴</span></div>
+</div>
+<div class="panel">
+<h2>評估流程</h2>
+<p class="muted">① 認識生活條件　② 情境照護測驗　③ 安排毛孩的一天</p>
+<p class="note">本評估僅供自我檢視與領養訪談參考，不是正式認養資格判定。</p>
+</div>
+</section>
+
+<section id="app" class="hidden">
+<div class="eyebrow" id="stepname"></div>
+<div class="progress"><span id="bar"></span></div>
+
+<div class="panel" id="s1">
+<h2>先認識你的生活</h2>
+<p class="muted">請依目前真實狀況回答。</p>
+<div class="fieldgrid">
+<div class="field"><label>居住型態</label><select id="homeType"><option value="">請選擇</option><option>自有住宅</option><option>租屋且房東同意</option><option>租屋尚未確認</option><option>與家人同住</option></select></div>
+<div class="field"><label>同住者是否同意</label><select id="family"><option value="">請選擇</option><option>所有人都同意</option><option>還需要溝通</option><option>有人反對</option><option>獨居</option></select></div>
+<div class="field"><label>每天可陪伴時間</label><select id="time"><option value="">請選擇</option><option>8 小時以上</option><option>4–8 小時</option><option>2–4 小時</option><option>少於 2 小時</option></select></div>
+<div class="field"><label>白天不在家的支援</label><select id="support"><option value="">請選擇</option><option>家人或親友可協助</option><option>可安排寵物保母</option><option>目前沒有固定人選</option></select></div>
+<div class="field"><label>醫療與照護預算</label><select id="budget"><option value="">請選擇</option><option>有固定預算及緊急預備金</option><option>有日常預算，緊急費用待規劃</option><option>尚未估算</option><option>目前經濟較不穩定</option></select></div>
+<div class="field"><label>想認養的動物</label><select id="pet"><option value="">請選擇</option><option>狗狗</option><option>貓咪</option><option>還在考慮</option></select></div>
+</div>
+<div class="actions"><span></span><button class="btn primary" onclick="step(2)">下一步</button></div>
+</div>
+
+<div class="panel hidden" id="s2">
+<h2>生活情境小測驗</h2>
+<p class="muted">想像事情真的發生在你和毛孩身上，你會怎麼做？</p>
+<div id="questions"></div>
+<div class="actions"><button class="btn soft" onclick="step(1)">上一步</button><button class="btn primary" onclick="step(3)">下一步</button></div>
+</div>
+
+<div class="panel hidden" id="s3">
+<h2>安排你們的一天</h2>
+<p class="muted">想想日常照顧是否有可執行的安排。</p>
+<div class="fieldgrid">
+<div class="field"><label>早上出門前</label><select id="morning"><option value="">請選擇</option><option>餵食換水並安排活動</option><option>餵食換水，活動較短</option><option>通常很趕，難固定安排</option></select></div>
+<div class="field"><label>白天不在家時</label><select id="day"><option value="">請選擇</option><option>有人照看或有安全安排</option><option>在家獨處，有安全環境</option><option>還沒想好</option></select></div>
+<div class="field"><label>晚上回家後</label><select id="evening"><option value="">請選擇</option><option>安排活動、陪伴、餵食與清潔</option><option>能陪伴但時間不固定</option><option>常常沒有餘力</option></select></div>
+<div class="field"><label>加班或旅行時</label><select id="backup"><option value="">請選擇</option><option>已有可信任照顧人選</option><option>可以找人但尚未確認</option><option>沒有替代安排</option></select></div>
+</div>
+<p><b>你已想到哪些日常責任？（可複選）</b></p>
+<div class="fieldgrid" id="tasks">
+<label><input type="checkbox" value="定時餵食與乾淨飲水"> 定時餵食與乾淨飲水</label>
+<label><input type="checkbox" value="每天散步或安排活動"> 每天散步或安排活動</label>
+<label><input type="checkbox" value="清理排泄物"> 清理排泄物</label>
+<label><input type="checkbox" value="清潔、梳毛與口腔照護"> 清潔、梳毛與口腔照護</label>
+<label><input type="checkbox" value="疫苗、健檢與必要醫療"> 疫苗、健檢與必要醫療</label>
+<label><input type="checkbox" value="長期照顧與緊急備援"> 長期照顧與緊急備援</label>
+</div>
+<div class="actions"><button class="btn soft" onclick="step(2)">上一步</button><button class="btn primary" onclick="finish()">查看評估結果</button></div>
+</div>
+</section>
+
+<section id="result" class="hidden">
+<div class="panel">
+<div class="eyebrow">YOUR READINESS SUMMARY</div>
+<h2>你的認養準備摘要</h2>
+<div class="resultscore"><span id="score">--</span> / 100</div>
+<h2 id="headline"></h2>
+<p class="muted" id="summary"></p>
+<div id="feedback"></div>
+<h3>你的日常照顧清單</h3>
+<div id="checked" class="muted"></div>
+<p class="note">提醒：不同動物的年齡、健康與個性需求不同，請與領養單位及獸醫討論。這不是正式認養資格判定。</p>
+<div class="actions"><button class="btn soft" onclick="window.print()">列印／儲存結果</button><button class="btn primary" onclick="location.reload()">重新評估</button></div>
+</div>
+</section>
+
+<div class="footer">好好飼主學院 · Good Pet Parent Academy<br>成為毛孩值得信賴的家人。</div>
+</main>
+
+<script>
+const qs=[
+["餵食","挑選狗狗主食，怎麼做較合適？",["選包裝可愛、價格便宜的","依年齡、體型與健康狀況選擇合適主食，必要時詢問獸醫","狗狗愛吃什麼就每天換"],1,"主食應符合生命階段與健康需求。"],
+["飲食安全","朋友想分巧克力給狗狗，你會？",["只給一小口","不餵巧克力；若已誤食，儘快聯絡獸醫","混進飼料裡"],1,"巧克力可能使狗狗中毒，誤食應儘快聯絡獸醫。"],
+["散步","狗狗在人行道上便便，你會？",["沒人看到就離開","用自備袋清理並妥善丟棄","等路人提醒"],1,"外出應立即清理排泄物。"],
+["散步","狗狗一直想吃路邊不明食物，你會？",["讓牠吃一點","避免誤食，若已吞下不明物就聯絡獸醫","看起來開心就不管"],1,"路邊食物可能變質或含有有害物質。"],
+["清潔","狗狗口氣變重、牙齒有牙垢，怎麼辦？",["用人用牙膏刷牙","使用寵物專用口腔用品並安排獸醫檢查","先不理會"],1,"人用牙膏不適合直接給犬隻使用。"],
+["健康","狗狗反覆嘔吐且精神變差，你會？",["觀察幾天","儘快聯絡獸醫並說明症狀","餵人用腸胃藥"],1,"反覆嘔吐合併精神差可能需要及時就醫。"],
+["長期責任","你要出國一週，狗狗怎麼安排？",["留足飼料和水","事先安排可信任照顧者或合適寄宿","出發前再找人"],1,"應事先確認照顧者與緊急聯絡方式。"],
+["適應","狗狗剛到家因害怕而躲藏，你會？",["一直抱牠逼牠熟悉","提供安靜安全空間，循序建立信任","覺得不親人就放棄"],1,"適應新環境需要時間，應尊重動物步調。"]
+];
+let ans={};
+function start(){home.classList.add("hidden");app.classList.remove("hidden");step(1)}
+function step(n){[1,2,3].forEach(i=>document.getElementById("s"+i).classList.toggle("hidden",i!==n));stepname.textContent=["","01 / 生活條件","02 / 情境判斷","03 / 一日安排"][n];bar.style.width=((n-1)*50)+"%";scrollTo(0,0)}
+questions.innerHTML=qs.map((q,i)=>'<div class="q"><span class="pill">'+q[0]+'</span><h3>'+(i+1)+'. '+q[1]+'</h3><div class="choices">'+q[2].map((a,j)=>'<label class="choice"><input type="radio" name="q'+i+'" onchange="ans['+i+']='+j+'"> '+a+'</label>').join('')+'</div></div>').join('');
+function finish(){
+if(Object.keys(ans).length!==qs.length){alert("還有情境題尚未回答喔！");step(2);return}
+let correct=qs.filter((q,i)=>ans[i]===q[3]).length;
+let p=0;
+if(["自有住宅","租屋且房東同意"].includes(homeType.value))p++;
+if(["所有人都同意","獨居"].includes(family.value))p++;
+if(["8 小時以上","4–8 小時"].includes(time.value))p++;
+if(support.value&&support.value!=="目前沒有固定人選")p++;
+if(["有固定預算及緊急預備金","有日常預算，緊急費用待規劃"].includes(budget.value))p++;
+let r=0;
+if(morning.value==="餵食換水並安排活動")r++;
+if(day.value&&day.value!=="還沒想好")r++;
+if(evening.value==="安排活動、陪伴、餵食與清潔")r++;
+if(backup.value==="已有可信任照顧人選")r++;
+let score=Math.round(p/5*30+correct/8*45+r/4*25);
+document.getElementById("score").textContent=score;
+headline.textContent=score>=80?"你已經開始為牠做功課了！":score>=60?"方向有了，再把計畫做得更實際":"先準備好，也是在替牠著想";
+summary.textContent=score>=80?"目前看來，你對照顧責任有一定概念。再和領養單位確認個別需求。":score>=60?"你已經有一些準備，也有幾個面向值得確認。": "目前有幾項生活安排或照顧知識需要釐清。這不代表你不適合認養，而是提醒你先做好準備。";
+feedback.innerHTML=qs.map((q,i)=>ans[i]===q[3]?"":'<div class="feedback"><b>需要再了解｜'+q[0]+'：'+q[1]+'</b><p class="muted">'+q[4]+'</p></div>').join('');
+let c=[...document.querySelectorAll("#tasks input:checked")].map(x=>x.value);
+checked.textContent=c.length?c.join("、"):"尚未勾選照顧項目，建議重新檢視日常責任。";
+app.classList.add("hidden");result.classList.remove("hidden");scrollTo(0,0)
+}
+</script>
+</body>
+</html>
