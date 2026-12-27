@@ -3,177 +3,196 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>好好飼主學院｜認養準備評估</title>
+<title>好好飼主學院｜成為毛孩值得信賴的家人</title>
 <style>
-:root{--g:#557b68;--p:#e8f0e9;--bg:#fbf8f1;--ink:#34443d;--muted:#718078;--line:#e6e8df}
+:root{--green:#71836a;--dark:#43533e;--cream:#faf5e9;--paper:#fffdf7;--brown:#725b43;--line:#e8deca;--pink:#f5e6dc}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 system-ui,-apple-system,"Noto Sans TC",sans-serif}
-.wrap{max-width:850px;margin:auto;padding:20px 15px 55px}
-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;font-weight:800}
-.pill{background:var(--p);color:var(--g);border-radius:30px;padding:6px 12px;font-size:12px}
-.hero,.panel{background:white;border:1px solid var(--line);border-radius:23px;padding:24px;margin-bottom:15px}
-.hero{background:linear-gradient(130deg,#edf3e9,#f8eee4);display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px}
-.hero h1{font-size:clamp(30px,6vw,44px);line-height:1.25;margin:8px 0}
-.art{font-size:75px}
-.eyebrow{color:var(--g);font-size:12px;font-weight:800;letter-spacing:2px}
-.muted,.note{color:var(--muted)}
-.note{font-size:12px}
-.btn{border:0;border-radius:12px;padding:12px 18px;font:inherit;font-weight:700;cursor:pointer}
-.primary{background:var(--g);color:white}
-.soft{background:var(--p);color:var(--g)}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:15px 0}
-.mini{background:white;border:1px solid var(--line);border-radius:15px;padding:14px}
-.mini b{display:block}
-.fieldgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.field{display:grid;gap:5px;margin-bottom:10px}
-.field label{font-weight:700;font-size:14px}
-select,textarea{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;background:white;color:var(--ink);font:inherit}
-.q{padding:17px 0;border-top:1px solid var(--line)}
-.q h3{font-size:16px}
-.choices{display:grid;gap:8px}
-.choice{display:flex;gap:9px;padding:11px;border:1px solid var(--line);border-radius:11px}
-.choice:has(input:checked){background:var(--p);border-color:var(--g)}
-input{accent-color:var(--g)}
-.actions{display:flex;justify-content:space-between;gap:10px;margin-top:20px}
-.progress{height:7px;background:#eee;border-radius:9px;margin:12px 0 20px}
-.progress span{display:block;height:100%;background:var(--g);width:0;border-radius:9px}
-.hidden{display:none!important}
-.resultscore{font-size:42px;color:var(--g);font-weight:850}
-.feedback{border-top:1px solid var(--line);padding:12px 0}
-.footer{text-align:center;color:var(--muted);font-size:12px;margin-top:25px}
-@media(max-width:600px){.hero{grid-template-columns:1fr}.art{text-align:center;order:-1}.cards,.fieldgrid{grid-template-columns:1fr}.hero,.panel{padding:19px}}
+body{margin:0;background-color:var(--cream);background-image:radial-gradient(#bba98a30 1px,transparent 1px);background-size:9px 9px;color:var(--brown);font-family:-apple-system,BlinkMacSystemFont,"Noto Sans TC",sans-serif}
+header{position:sticky;top:0;background:#fffaf0ed;backdrop-filter:blur(12px);border-bottom:1px solid var(--line);z-index:5}
+nav{max-width:1050px;margin:auto;padding:13px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.brand{font-size:19px;font-weight:800;color:var(--dark)}
+.brand small{display:block;font-size:9px;letter-spacing:2px;color:#9a8a72}
+.links{display:flex;gap:5px}
+.links button{border:0;background:transparent;color:var(--brown);padding:10px;border-radius:20px}
+.links button:hover{background:#eee8d9}
+main{max-width:1050px;margin:auto;padding:22px 16px 55px}
+.hero{border:1px solid var(--line);border-radius:28px;background:linear-gradient(125deg,#f2e8d7,#f8f0e5 55%,#e8eddf);padding:35px;display:grid;grid-template-columns:1.1fr .9fr;gap:20px;align-items:center;overflow:hidden}
+.eyebrow{font-size:11px;letter-spacing:2px;color:var(--green);font-weight:800}
+h1{font-family:Georgia,"Noto Serif TC",serif;font-size:clamp(34px,5vw,51px);line-height:1.4;color:var(--dark);margin:12px 0}
+.hero p{line-height:2;color:#76664f}
+.illustration{min-height:260px;border-radius:24px;background:#f6eddf;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;border:1px solid #e4d6bd}
+.illustration:before{content:"";position:absolute;width:220px;height:220px;border:2px solid #b5b99c;border-radius:50%;left:-80px;top:-100px}
+.illustration:after{content:"";position:absolute;width:170px;height:170px;border:2px solid #d8b58d;border-radius:50%;right:-50px;bottom:-80px}
+.pets{font-size:85px;z-index:1;filter:drop-shadow(2px 5px 3px #77644a30)}
+.leaf{position:absolute;font-size:36px;opacity:.7}
+.btn{border:0;border-radius:25px;padding:12px 19px;font-weight:750;cursor:pointer}
+.primary{background:var(--green);color:white}
+.light{background:#fffaf0;border:1px solid var(--line);color:var(--dark)}
+.section{margin:40px 0 16px}
+.section h2,.panel h2{font-family:Georgia,"Noto Serif TC",serif;color:var(--dark)}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
+.card{border:1px solid var(--line);border-radius:20px;padding:17px;background:var(--paper);min-height:200px;display:flex;flex-direction:column}
+.card:nth-child(1){background:#f7e9df}
+.card:nth-child(2){background:#eaf0e3}
+.card:nth-child(3){background:#f5efdf}
+.card:nth-child(4){background:#eeeaf0}
+.card .emoji{font-size:36px}
+.card h3{color:var(--dark);margin:10px 0 5px}
+.card p,.muted{font-size:13px;line-height:1.85;color:#837661}
+.card button{margin-top:auto;align-self:flex-start}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:22px;margin:15px 0}
+.view{display:none}.view.active{display:block}
+.subhero{background:linear-gradient(120deg,#eaf0e3,#f7ecdf);padding:25px;border-radius:22px;border:1px solid var(--line);margin-bottom:18px}
+.subhero h1{font-size:32px;margin:6px 0}
+.question{border-top:1px solid var(--line);padding:16px 0}
+.question label{display:block;background:#fff;border:1px solid var(--line);border-radius:12px;padding:11px;margin:8px 0;line-height:1.6}
+.question label:has(input:checked){background:#edf1e8;border-color:var(--green)}
+input{accent-color:var(--green)}
+.progress{height:7px;background:#eee8db;border-radius:8px;overflow:hidden;margin:15px 0}
+.progress span{display:block;height:100%;background:var(--green);width:0}
+.actions{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:18px}
+.warning{background:#f8eee6;border-left:4px solid #c68d67;padding:13px;border-radius:9px;font-size:13px;line-height:1.8}
+.resultbox{background:#edf1e8;padding:16px;border-radius:15px;margin:12px 0}
+footer{text-align:center;border-top:1px solid var(--line);padding:25px;color:#968872;font-size:12px;line-height:2;margin-top:35px}
+@media(max-width:720px){.hero{grid-template-columns:1fr;padding:23px}.illustration{min-height:190px;grid-row:1}.cards{grid-template-columns:1fr 1fr}.links{flex-wrap:wrap;justify-content:flex-end}.links button{font-size:12px;padding:7px}}
+@media(max-width:480px){nav{align-items:flex-start}.brand{font-size:16px}.links{max-width:175px}.cards{grid-template-columns:1fr}.hero h1{font-size:35px}.panel{padding:17px}}
+@media print{header,.actions,.btn{display:none!important}.view{display:block!important}}
 </style>
 </head>
 <body>
-<main class="wrap">
-<header><span>🐾 好好飼主學院</span><span class="pill">認養準備評估</span></header>
-
-<section id="home">
+<header><nav>
+<div class="brand">🐾 好好飼主學院<small>GOOD PET PARENT ACADEMY</small></div>
+<div class="links">
+<button onclick="show('home')">首頁</button>
+<button onclick="show('test')">認養評估</button>
+<button onclick="show('learn')">學習專區</button>
+<button onclick="show('law')">法規責任</button>
+<button onclick="show('rescue')">領養單位</button>
+</div>
+</nav></header>
+<main>
+<section id="home" class="view active">
 <div class="hero">
 <div>
-<div class="eyebrow">GOOD PET PARENT ACADEMY</div>
-<h1>成為毛孩值得信賴的家人。</h1>
-<p>認養不只是一個決定，更是一段長期陪伴。一起檢視生活安排、照顧知識與突發狀況，讓自己和毛孩都做好準備。</p>
-<button class="btn primary" onclick="start()">開始評估 →</button>
-<p class="note">約 5–8 分鐘｜請依真實情況作答</p>
+<div class="eyebrow">A KINDER HOME STARTS WITH PREPARATION</div>
+<h1>成為毛孩<br>值得信賴的家人。</h1>
+<p>認養不只是帶毛孩回家，更是一份長久的承諾。透過知識學習與情境評估，陪你確認生活是否準備好，為牠打造安全、穩定、長久的家。</p>
+<button class="btn primary" onclick="show('test')">開始認養準備評估 →</button>
 </div>
-<div class="art">🐕🧡</div>
+<div class="illustration">
+<span class="leaf" style="left:12%;top:12%">🌿</span>
+<span class="leaf" style="right:12%;top:15%">🌼</span>
+<span class="pets">🐕 🐈</span>
+<span class="leaf" style="left:18%;bottom:12%">🍃</span>
+<span class="leaf" style="right:15%;bottom:10%">🌿</span>
 </div>
+</div>
+<div class="section"><div class="eyebrow">FIND YOUR WAY</div><h2>從了解開始，為相遇做好準備</h2><p class="muted">用知識與責任，迎接生命中的新家人。</p></div>
 <div class="cards">
-<div class="mini">🏡<b>生活是否適合</b><span class="note">空間、家人與時間</span></div>
-<div class="mini">🥣<b>照顧知識</b><span class="note">餵食、散步與健康</span></div>
-<div class="mini">🧡<b>長期責任</b><span class="note">生病、出遊與陪伴</span></div>
+<div class="card"><div class="emoji">🐕</div><h3>狗狗認養評估</h3><p>活動需求、日常照護、行為理解與外出安全。</p><button class="btn primary" onclick="start('dog')">開始犬隻評估 →</button></div>
+<div class="card"><div class="emoji">🐈</div><h3>貓咪認養評估</h3><p>環境需求、健康觀察、砂盆管理與壓力訊號。</p><button class="btn primary" onclick="start('cat')">開始貓咪評估 →</button></div>
+<div class="card"><div class="emoji">📋</div><h3>評估結果</h3><p>了解自己的照護知識與需要補強的地方。</p><button class="btn light" onclick="show('test')">了解評估方式</button></div>
+<div class="card"><div class="emoji">📚</div><h3>飼主學習專區</h3><p>認養前必讀知識，建立負責任飼養觀念。</p><button class="btn light" onclick="show('learn')">前往學習</button></div>
 </div>
-<div class="panel">
-<h2>評估流程</h2>
-<p class="muted">① 認識生活條件　② 情境照護測驗　③ 安排毛孩的一天</p>
-<p class="note">本評估僅供自我檢視與領養訪談參考，不是正式認養資格判定。</p>
+<div class="panel muted">✧ 本平台以協助準備、辨識風險、促進對話為目的。測驗結果不是認養核准或拒絕的唯一依據，仍須由領養單位依動物個別需求查證與面談。</div>
+</section>
+
+<section id="test" class="view">
+<div class="subhero"><div class="eyebrow">ADOPTION READINESS</div><h1>認養準備評估</h1><p class="muted">犬與貓的生活需求不同，請選擇對應版本完成情境測驗。</p></div>
+<div class="panel"><h2>你準備迎接哪一位家人？</h2>
+<button class="btn light" onclick="start('dog')">🐕 狗狗評估</button>
+<button class="btn light" onclick="start('cat')">🐈 貓咪評估</button>
+</div>
+<div class="panel" id="quiz" style="display:none">
+<div class="eyebrow" id="kind"></div><h2 id="qtitle"></h2><p class="muted" id="intro"></p>
+<div class="progress"><span id="bar"></span></div><div id="qbody"></div>
+<div class="actions"><button class="btn light" onclick="prev()">上一題</button><button class="btn primary" onclick="next()" id="next">下一題 →</button></div>
+</div>
+<div class="panel" id="result" style="display:none"></div>
+</section>
+
+<section id="learn" class="view">
+<div class="subhero"><div class="eyebrow">LEARN BEFORE YOU ADOPT</div><h1>飼主學習專區</h1><p class="muted">讓照顧不只靠愛，也有知識與準備。</p></div>
+<div class="cards">
+<div class="card"><div class="emoji">🥣</div><h3>飲食與日常照護</h3><p>依年齡、健康與個體需求安排飲食、飲水和清潔。</p></div>
+<div class="card"><div class="emoji">🩺</div><h3>健康管理</h3><p>建立預防保健、定期檢查與緊急就醫觀念。</p></div>
+<div class="card"><div class="emoji">🌿</div><h3>行為與環境</h3><p>理解犬貓自然行為，提供安全且豐富的生活環境。</p></div>
+<div class="card"><div class="emoji">🧡</div><h3>長期照顧</h3><p>預先規劃經濟支出、替代照顧與生活變動。</p></div>
+</div>
+<div class="panel"><h2>認養前的八個準備面向</h2><ol class="muted"><li>認養動機與責任認知</li><li>家庭共識與居住環境</li><li>經濟能力與醫療預備</li><li>日常照護知識</li><li>健康管理與緊急處置</li><li>動物行為與適應</li><li>突發事件與替代照顧</li><li>終身照顧與妥善終養</li></ol></div>
+</section>
+
+<section id="law" class="view">
+<div class="subhero"><div class="eyebrow">RESPONSIBLE GUARDIANSHIP</div><h1>法規與飼主責任</h1><p class="muted">認養前理解法律義務，讓愛與責任一起到位。</p></div>
+<div class="panel"><h2>台灣飼主應了解的基本規範</h2>
+<ul class="muted">
+<li>提供適當食物、充足乾淨飲水及安全、清潔、通風的生活環境。</li>
+<li>不得騷擾、虐待或傷害動物，並應提供必要醫療及妥善照顧。</li>
+<li>不得任意棄養；無法續養時應尋求合法且妥善的安置方式。</li>
+<li>犬貓應依現行規定辦理寵物登記及晶片植入，並確認最新公告。</li>
+<li>攜帶寵物進出公共場所，應遵守動物保護法及相關管理規定。</li>
+</ul>
+<p class="muted">法規依據：《動物保護法》、《寵物登記管理辦法》及農業部公告。實際適用請以最新正式法規為準。</p>
+<p><a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=M0060027" target="_blank">全國法規資料庫《動物保護法》 ↗</a></p>
+<p><a href="https://animal.moa.gov.tw/Frontend/Know/Detail/LT00000867?parentID=Tab0000003" target="_blank">農業部寵物登記資訊 ↗</a></p>
 </div>
 </section>
 
-<section id="app" class="hidden">
-<div class="eyebrow" id="stepname"></div>
-<div class="progress"><span id="bar"></span></div>
-
-<div class="panel" id="s1">
-<h2>先認識你的生活</h2>
-<p class="muted">請依目前真實狀況回答。</p>
-<div class="fieldgrid">
-<div class="field"><label>居住型態</label><select id="homeType"><option value="">請選擇</option><option>自有住宅</option><option>租屋且房東同意</option><option>租屋尚未確認</option><option>與家人同住</option></select></div>
-<div class="field"><label>同住者是否同意</label><select id="family"><option value="">請選擇</option><option>所有人都同意</option><option>還需要溝通</option><option>有人反對</option><option>獨居</option></select></div>
-<div class="field"><label>每天可陪伴時間</label><select id="time"><option value="">請選擇</option><option>8 小時以上</option><option>4–8 小時</option><option>2–4 小時</option><option>少於 2 小時</option></select></div>
-<div class="field"><label>白天不在家的支援</label><select id="support"><option value="">請選擇</option><option>家人或親友可協助</option><option>可安排寵物保母</option><option>目前沒有固定人選</option></select></div>
-<div class="field"><label>醫療與照護預算</label><select id="budget"><option value="">請選擇</option><option>有固定預算及緊急預備金</option><option>有日常預算，緊急費用待規劃</option><option>尚未估算</option><option>目前經濟較不穩定</option></select></div>
-<div class="field"><label>想認養的動物</label><select id="pet"><option value="">請選擇</option><option>狗狗</option><option>貓咪</option><option>還在考慮</option></select></div>
+<section id="rescue" class="view">
+<div class="subhero"><div class="eyebrow">FOR ADOPTION ORGANIZATIONS</div><h1>領養單位專區</h1><p class="muted">提供面談與人工評估的參考架構。</p></div>
+<div class="panel"><h2>認養面談檢核表</h2><p class="muted">以下內容可列印作為訪談輔助。請勿在此靜態網頁輸入或保存認養人的敏感個資。</p>
+<div id="checks"></div>
+<div class="actions"><button class="btn primary" onclick="window.print()">列印面談檢核表</button></div>
 </div>
-<div class="actions"><span></span><button class="btn primary" onclick="step(2)">下一步</button></div>
-</div>
-
-<div class="panel hidden" id="s2">
-<h2>生活情境小測驗</h2>
-<p class="muted">想像事情真的發生在你和毛孩身上，你會怎麼做？</p>
-<div id="questions"></div>
-<div class="actions"><button class="btn soft" onclick="step(1)">上一步</button><button class="btn primary" onclick="step(3)">下一步</button></div>
-</div>
-
-<div class="panel hidden" id="s3">
-<h2>安排你們的一天</h2>
-<p class="muted">想想日常照顧是否有可執行的安排。</p>
-<div class="fieldgrid">
-<div class="field"><label>早上出門前</label><select id="morning"><option value="">請選擇</option><option>餵食換水並安排活動</option><option>餵食換水，活動較短</option><option>通常很趕，難固定安排</option></select></div>
-<div class="field"><label>白天不在家時</label><select id="day"><option value="">請選擇</option><option>有人照看或有安全安排</option><option>在家獨處，有安全環境</option><option>還沒想好</option></select></div>
-<div class="field"><label>晚上回家後</label><select id="evening"><option value="">請選擇</option><option>安排活動、陪伴、餵食與清潔</option><option>能陪伴但時間不固定</option><option>常常沒有餘力</option></select></div>
-<div class="field"><label>加班或旅行時</label><select id="backup"><option value="">請選擇</option><option>已有可信任照顧人選</option><option>可以找人但尚未確認</option><option>沒有替代安排</option></select></div>
-</div>
-<p><b>你已想到哪些日常責任？（可複選）</b></p>
-<div class="fieldgrid" id="tasks">
-<label><input type="checkbox" value="定時餵食與乾淨飲水"> 定時餵食與乾淨飲水</label>
-<label><input type="checkbox" value="每天散步或安排活動"> 每天散步或安排活動</label>
-<label><input type="checkbox" value="清理排泄物"> 清理排泄物</label>
-<label><input type="checkbox" value="清潔、梳毛與口腔照護"> 清潔、梳毛與口腔照護</label>
-<label><input type="checkbox" value="疫苗、健檢與必要醫療"> 疫苗、健檢與必要醫療</label>
-<label><input type="checkbox" value="長期照顧與緊急備援"> 長期照顧與緊急備援</label>
-</div>
-<div class="actions"><button class="btn soft" onclick="step(2)">上一步</button><button class="btn primary" onclick="finish()">查看評估結果</button></div>
-</div>
+<div class="warning">本專區目前沒有登入、權限控管或安全資料庫，不適合保存真實個案資料、身分證件、聯絡方式或訪談紀錄。</div>
 </section>
-
-<section id="result" class="hidden">
-<div class="panel">
-<div class="eyebrow">YOUR READINESS SUMMARY</div>
-<h2>你的認養準備摘要</h2>
-<div class="resultscore"><span id="score">--</span> / 100</div>
-<h2 id="headline"></h2>
-<p class="muted" id="summary"></p>
-<div id="feedback"></div>
-<h3>你的日常照顧清單</h3>
-<div id="checked" class="muted"></div>
-<p class="note">提醒：不同動物的年齡、健康與個性需求不同，請與領養單位及獸醫討論。這不是正式認養資格判定。</p>
-<div class="actions"><button class="btn soft" onclick="window.print()">列印／儲存結果</button><button class="btn primary" onclick="location.reload()">重新評估</button></div>
-</div>
-</section>
-
-<div class="footer">好好飼主學院 · Good Pet Parent Academy<br>成為毛孩值得信賴的家人。</div>
+<footer>🐾 好好飼主學院 Good Pet Parent Academy<br>成為毛孩值得信賴的家人。<br>教育與自我評估工具，非政府認證或專業診斷。</footer>
 </main>
-
 <script>
-const qs=[
-["餵食","挑選狗狗主食，怎麼做較合適？",["選包裝可愛、價格便宜的","依年齡、體型與健康狀況選擇合適主食，必要時詢問獸醫","狗狗愛吃什麼就每天換"],1,"主食應符合生命階段與健康需求。"],
-["飲食安全","朋友想分巧克力給狗狗，你會？",["只給一小口","不餵巧克力；若已誤食，儘快聯絡獸醫","混進飼料裡"],1,"巧克力可能使狗狗中毒，誤食應儘快聯絡獸醫。"],
-["散步","狗狗在人行道上便便，你會？",["沒人看到就離開","用自備袋清理並妥善丟棄","等路人提醒"],1,"外出應立即清理排泄物。"],
-["散步","狗狗一直想吃路邊不明食物，你會？",["讓牠吃一點","避免誤食，若已吞下不明物就聯絡獸醫","看起來開心就不管"],1,"路邊食物可能變質或含有有害物質。"],
-["清潔","狗狗口氣變重、牙齒有牙垢，怎麼辦？",["用人用牙膏刷牙","使用寵物專用口腔用品並安排獸醫檢查","先不理會"],1,"人用牙膏不適合直接給犬隻使用。"],
-["健康","狗狗反覆嘔吐且精神變差，你會？",["觀察幾天","儘快聯絡獸醫並說明症狀","餵人用腸胃藥"],1,"反覆嘔吐合併精神差可能需要及時就醫。"],
-["長期責任","你要出國一週，狗狗怎麼安排？",["留足飼料和水","事先安排可信任照顧者或合適寄宿","出發前再找人"],1,"應事先確認照顧者與緊急聯絡方式。"],
-["適應","狗狗剛到家因害怕而躲藏，你會？",["一直抱牠逼牠熟悉","提供安靜安全空間，循序建立信任","覺得不親人就放棄"],1,"適應新環境需要時間，應尊重動物步調。"]
+const bank={
+dog:[
+["外出安全","散步時狗狗突然掙脫牽繩，朝車道跑去。平時應如何預防？",["只在車少時不使用牽繩","使用合身牢固的胸背與牽繩，檢查扣具並訓練召回","讓狗狗自由探索"],1,"外出應做好牽引及裝備檢查，降低逃脫與交通風險。"],
+["撿食風險","狗狗吞下路邊不明食物，你應？",["等牠自行排出","記錄可能吞食物、時間及症狀，立即聯絡獸醫","自行催吐"],1,"不明物可能有毒或造成阻塞，不應自行催吐。"],
+["行為理解","狗狗害怕陌生人而吠叫、後退，你應？",["強迫牠接近","拉開距離、提供安全感並尋求正向行為協助","大聲責罵"],1,"先降低壓力並保持安全距離，避免強迫接觸。"],
+["健康觀察","狗狗突然腹脹、乾嘔卻吐不出來且焦躁，應？",["等隔天觀察","立即聯絡急診獸醫並儘速就醫","先餵大量食物"],1,"腹脹合併乾嘔可能是危急狀況。"],
+["日常活動","安排狗狗運動時，最適當方式？",["所有狗每天跑相同距離","依年齡、體型、健康與個體狀況安排","只在陽台活動"],1,"活動量應個別化，兼顧嗅聞、探索與休息。"],
+["社會化","幼犬對新環境害怕，較合適做法？",["帶去人多處一次適應","循序漸進，保持正向經驗並尊重承受度","強迫接受觸摸"],1,"社會化應安全、正向、循序漸進。"],
+["飲食","狗狗更換主食時，較適當做法？",["突然完全更換","逐步轉換並觀察腸胃反應","混合任何人類食物"],1,"逐步轉換有助觀察適應情況。"],
+["口腔照護","狗狗口臭明顯且牙齦紅腫，你應？",["用人用牙膏刷洗","安排獸醫口腔檢查並建立寵物口腔照護","不影響吃飯就不處理"],1,"口臭與牙齦紅腫可能代表口腔疾病。"],
+["獨處安排","狗狗獨處時持續嚎叫、破壞門窗，應？",["認定故意搗蛋並處罰","排除安全健康問題、記錄情況並尋求專業協助","關進更小籠子"],1,"可能與分離困擾或其他壓力有關。"],
+["公共責任","狗狗在公共區域排泄，飼主應？",["沒人看到就不用清理","立即清理並妥善處理","讓清潔人員處理"],1,"飼主應負責清理排泄物。"]
+],
+cat:[
+["貓砂管理","貓咪突然不在貓砂盆排泄，第一步？",["把砂盆移遠","先排除泌尿或健康問題，並檢查砂盆與環境壓力","把貓關在砂盆旁"],1,"排泄改變可能與疾病、疼痛或壓力有關。"],
+["泌尿急症","公貓頻繁進出砂盆、用力卻尿不出來，應？",["等一天看看","立即聯絡獸醫急診","限制飲水"],1,"尿道阻塞可能危及生命，屬急症。"],
+["居家安全","貓咪喜歡待在陽台，飼主應？",["有人在家就不用防護","設置牢固防護並檢查縫隙與逃脫風險","讓牠自行判斷"],1,"高樓墜落及逃脫風險不可忽視。"],
+["環境豐富化","室內貓的生活環境應如何安排？",["只提供食物與睡覺處","提供躲藏處、垂直空間、抓板、遊戲及分散資源","不提供玩具"],1,"環境豐富化支持探索、躲藏、攀爬與抓磨。"],
+["飲水與飲食","貓咪飲水量明顯增加且排尿變多，應？",["認為天氣熱正常","記錄變化並安排獸醫檢查","自行減少飲水"],1,"飲水與排尿改變可能與疾病有關。"],
+["多貓家庭","家中已有一隻貓，準備再認養一隻，應？",["直接放一起","先隔離、健康檢查，再循序漸進介紹","共用所有資源"],1,"新舊貓需要漸進介紹及足夠分散資源。"],
+["植物與誤食","貓咪啃咬百合花後，你應？",["觀察症狀","立即聯絡獸醫並說明接觸情況","餵牛奶稀釋"],1,"百合對貓具有高度毒性，應立即尋求獸醫協助。"],
+["抓磨行為","貓咪抓沙發，較合適處理方式？",["拔除指甲","提供穩固抓板並放在常抓的位置","大聲嚇阻"],1,"抓磨是正常行為，應提供適當替代設施。"],
+["壓力辨識","貓咪長時間躲藏、食慾下降，你應？",["認為貓本來孤僻","觀察食慾、排泄及行為，必要時儘速就醫","強行抱出來"],1,"躲藏及食慾下降可能是壓力或疾病訊號。"],
+["外出運輸","帶貓咪就醫時，較安全方式？",["抱在手上","使用穩固通風外出籠並事先熟悉","讓貓在車內自由活動"],1,"外出籠可降低逃脫與交通風險。"]
+]};
+const common=[
+["法規責任","飼主最基本責任是？",["只提供食物即可","提供適當食物、飲水、環境及必要照護，避免傷害","生病再處理"],1,"飼主應提供適當食物、飲水及安全環境。"],
+["寵物登記","在台灣犬貓應如何處理寵物登記？",["只有犬要登記","犬貓均依現行規定辦理登記及晶片植入","只有純種犬貓要登記"],1,"貓自2026年1月1日起納入應辦理寵物登記及晶片植入範圍。"],
+["禁止棄養","若搬家無法繼續飼養，適當做法？",["留在原住處","放到公園路邊","尋求合法妥善安置或轉讓方式"],2,"不得任意棄養，應負責任地尋求合法安置。"],
+["醫療照護","動物明顯疼痛或持續不適時？",["餵人用藥","儘速尋求獸醫診療","無法活動才就醫"],1,"不可自行以人用藥替代獸醫診療。"],
+["經濟與醫療","遇到超出預期的急診或手術費用，你應？",["到時再想","預備緊急金並了解醫療資源","不考慮就醫"],1,"應預先評估負擔能力與醫療資源。"],
+["照顧備援","主要照顧者突然住院，最好安排？",["讓動物自行在家","事先確認替代照顧者及照護交接","臨時找陌生人"],1,"應事先確認備援人選及照護內容。"],
+["家庭變動","未來可能搬家、生育或工作調動，你應？",["發生再決定","預先評估影響並準備方案","動物自然會適應"],1,"長期照顧需要納入可預期生活變動。"],
+["終身承諾","動物年老後照護需求增加，你的看法？",["不值得花醫療費","依生活品質與獸醫建議持續照護","年老就送走"],1,"認養承諾包含老年照護與必要醫療決策。"]
 ];
-let ans={};
-function start(){home.classList.add("hidden");app.classList.remove("hidden");step(1)}
-function step(n){[1,2,3].forEach(i=>document.getElementById("s"+i).classList.toggle("hidden",i!==n));stepname.textContent=["","01 / 生活條件","02 / 情境判斷","03 / 一日安排"][n];bar.style.width=((n-1)*50)+"%";scrollTo(0,0)}
-questions.innerHTML=qs.map((q,i)=>'<div class="q"><span class="pill">'+q[0]+'</span><h3>'+(i+1)+'. '+q[1]+'</h3><div class="choices">'+q[2].map((a,j)=>'<label class="choice"><input type="radio" name="q'+i+'" onchange="ans['+i+']='+j+'"> '+a+'</label>').join('')+'</div></div>').join('');
-function finish(){
-if(Object.keys(ans).length!==qs.length){alert("還有情境題尚未回答喔！");step(2);return}
-let correct=qs.filter((q,i)=>ans[i]===q[3]).length;
-let p=0;
-if(["自有住宅","租屋且房東同意"].includes(homeType.value))p++;
-if(["所有人都同意","獨居"].includes(family.value))p++;
-if(["8 小時以上","4–8 小時"].includes(time.value))p++;
-if(support.value&&support.value!=="目前沒有固定人選")p++;
-if(["有固定預算及緊急預備金","有日常預算，緊急費用待規劃"].includes(budget.value))p++;
-let r=0;
-if(morning.value==="餵食換水並安排活動")r++;
-if(day.value&&day.value!=="還沒想好")r++;
-if(evening.value==="安排活動、陪伴、餵食與清潔")r++;
-if(backup.value==="已有可信任照顧人選")r++;
-let score=Math.round(p/5*30+correct/8*45+r/4*25);
-document.getElementById("score").textContent=score;
-headline.textContent=score>=80?"你已經開始為牠做功課了！":score>=60?"方向有了，再把計畫做得更實際":"先準備好，也是在替牠著想";
-summary.textContent=score>=80?"目前看來，你對照顧責任有一定概念。再和領養單位確認個別需求。":score>=60?"你已經有一些準備，也有幾個面向值得確認。": "目前有幾項生活安排或照顧知識需要釐清。這不代表你不適合認養，而是提醒你先做好準備。";
-feedback.innerHTML=qs.map((q,i)=>ans[i]===q[3]?"":'<div class="feedback"><b>需要再了解｜'+q[0]+'：'+q[1]+'</b><p class="muted">'+q[4]+'</p></div>').join('');
-let c=[...document.querySelectorAll("#tasks input:checked")].map(x=>x.value);
-checked.textContent=c.length?c.join("、"):"尚未勾選照顧項目，建議重新檢視日常責任。";
-app.classList.add("hidden");result.classList.remove("hidden");scrollTo(0,0)
-}
+let type="dog",items=[],index=0,answers={};
+function show(id){document.querySelectorAll(".view").forEach(x=>x.classList.remove("active"));document.getElementById(id).classList.add("active");window.scrollTo(0,0)}
+function start(t){type=t;items=[...common.slice(0,4),...bank[t],...common.slice(4)];index=0;answers={};document.getElementById("quiz").style.display="block";document.getElementById("result").style.display="none";document.getElementById("kind").textContent=t==="dog"?"DOG READINESS｜犬隻評估":"CAT READINESS｜貓咪評估";document.getElementById("qtitle").textContent=t==="dog"?"狗狗認養準備測驗":"貓咪認養準備測驗";document.getElementById("intro").textContent="共 "+items.length+" 題情境題，請依你真正會採取的做法作答。";draw();show("test")}
+function draw(){let q=items[index];document.getElementById("bar").style.width=(100*(index+1)/items.length)+"%";document.getElementById("qbody").innerHTML='<div class="question"><span class="eyebrow">'+q[0]+'</span><h3>'+(index+1)+". "+q[1]+"</h3>"+q[2].map((a,i)=>'<label><input type="radio" name="answer" '+(answers[index]===i?"checked":"")+' onchange="answers['+index+']='+i+'> '+a+"</label>").join("")+"</div>";document.getElementById("next").textContent=index===items.length-1?"查看學習結果 →":"下一題 →"}
+function next(){if(answers[index]===undefined){alert("請先選擇一個答案。");return}if(index<items.length-1){index++;draw()}else result()}
+function prev(){if(index>0){index--;draw()}}
+function result(){let n=items.filter((q,i)=>answers[i]===q[3]).length,p=Math.round(n/items.length*100),level=p>=85?"知識準備度良好":p>=65?"已有基礎，建議補強":"建議先完成照護知識學習";let detail=items.map((q,i)=>'<div class="question"><b>'+(i+1)+". "+q[1]+"</b><p class='muted'>"+(answers[i]===q[3]?"✓ 回答正確":"建議再了解")+"｜"+q[4]+"</p></div>").join("");document.getElementById("result").style.display="block";document.getElementById("result").innerHTML='<div class="resultbox"><b>'+level+"</b><h2>你的知識檢視結果</h2><p>答對題數："+n+" / "+items.length+"（參考答題率 "+p+"%）</p></div><div class='warning'>這是照護知識答題結果，不代表整體認養資格。完整準備度仍須評估家庭共識、居住環境、經濟能力、時間及實際照護計畫。</div><h2>逐題學習解析</h2>"+detail+'<div class="actions"><button class="btn light" onclick="start(\\''+type+'\\')">重新測驗</button><button class="btn primary" onclick="window.print()">列印學習報告</button></div>'}
+const checklist=["認養動機與對動物需求的理解","同住者共識及實際照顧分工","居住環境、租屋規定與防逃措施","日常照護時間及工作型態","日常支出與緊急醫療預備","既有寵物及新舊動物介紹計畫","替代照顧者及突發事件安排","是否理解終身照顧及不得棄養責任","動物個別健康、行為與特殊需求是否已充分說明","需要後續查證或改善的事項"];
+document.getElementById("checks").innerHTML=checklist.map(x=>'<label class="question"><input type="checkbox"> '+x+"</label>").join("");
 </script>
 </body>
 </html>
